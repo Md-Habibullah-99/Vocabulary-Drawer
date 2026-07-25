@@ -23,4 +23,8 @@ dist-ssr
 *.sln
 *.sw?
 
+<<<<<<< HEAD
+=======
+# Android
+>>>>>>> exp_in_spanish
 *android/*

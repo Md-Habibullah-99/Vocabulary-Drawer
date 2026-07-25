@@ -9,9 +9,9 @@ INPUT FORMAT
 A category header is any non-empty line that does NOT start with a number
 followed by a period (e.g. "21."). Everything else comes in two-line pairs:
 
-    BASIC TURKISH NOUNS AND ADJECTIVES      <- category header
-    21. Evet Yes                            <- "<num>. <word> <meaning>"
-    Evet, biliyorum. Yes, I know.            <- "<example>. <example meaning>."
+    BASIC NOUNS AND ADJECTIVES      <- category header
+    21. Sí Yes                            <- "<num>. <word> <meaning>"
+    Sí, lo sé. Yes, I know.            <- "<example>. <example meaning>."
 
 Blank lines are ignored. A new category header simply replaces the
 "current category" for every entry that follows it, until the next header.
@@ -21,10 +21,10 @@ OUTPUT FORMAT
 A flat JSON array. Each item:
 {
   "id": "card-0001",
-  "category": "BASIC TURKISH NOUNS AND ADJECTIVES",
-  "word": "Evet",
+  "category": "BASIC NOUNS AND ADJECTIVES",
+  "word": "sí",
   "meaning": "Yes",
-  "example": "Evet, biliyorum.",
+  "example": "Sí, lo sé.",
   "exampleMeaning": "Yes, I know.",
   "status": "unmarked"
 }
@@ -46,7 +46,7 @@ from typing import List, Dict, Optional
 
 
 # A line counts as a "header" line if it is NOT a numbered entry line.
-# Numbered entry lines look like: "21. Evet Yes" or "104. Kelime Word"
+# Numbered entry lines look like: "21. Sí Yes" or "104. Palabra Word"
 NUMBERED_LINE_RE = re.compile(r"^\s*\d+\.\s+(.*)$")
 
 # Splits a numbered line's remainder into (word, meaning).
@@ -57,8 +57,8 @@ NUMBERED_LINE_RE = re.compile(r"^\s*\d+\.\s+(.*)$")
 # terms, see `split_word_meaning` below for the tunable strategy.
 def split_word_meaning(remainder: str) -> (str, str):
     """
-    Splits "Evet Yes" -> ("Evet", "Yes").
-    Splits "Hayır No" -> ("Hayır", "No").
+    Splits "Sí Yes" -> ("Sí", "Yes").
+    Splits "No No" -> ("No", "No").
 
     Strategy: first word = target-language term, rest = meaning.
     This matches the example format given (single-word vocab items).
@@ -77,8 +77,8 @@ def split_word_meaning(remainder: str) -> (str, str):
 
 def split_example_line(line: str) -> (str, str):
     """
-    Splits "Evet, biliyorum. Yes, I know." into:
-      ("Evet, biliyorum.", "Yes, I know.")
+    Splits "Sí, lo sé. Yes, I know." into:
+      ("Sí, lo sé.", "Yes, I know.")
 
     Strategy: the example sentence in the target language ends at the
     FIRST sentence-ending punctuation (. ! ?) that is followed by a

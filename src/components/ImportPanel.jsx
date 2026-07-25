@@ -34,27 +34,27 @@ import RegexHighlightPreview from "./RegexHighlightPreview";
 import FormatBuilder from "./FormatBuilder";
 
 const PRESET_PLACEHOLDERS = {
-  numbered: `BASIC TURKISH NOUNS AND ADJECTIVES
-21. Evet Yes
-Evet, biliyorum. Yes, I know.`,
-  "quoted-space": `BASIC TURKISH NOUNS AND ADJECTIVES
-"Evet" "Yes"
-"Evet, biliyorum." "Yes, I know."`,
-  colon: `BASIC TURKISH NOUNS AND ADJECTIVES
-Evet : Yes
-Evet, biliyorum. : Yes, I know.`,
-  "space-pair": `BASIC TURKISH NOUNS AND ADJECTIVES
-Evet Yes
-Evet, biliyorum. Yes, I know.`,
-  "three-line": `BASIC TURKISH NOUNS AND ADJECTIVES
-Evet
+  numbered: `BASIC NOUNS AND ADJECTIVES
+21. Sí Yes
+Sí, lo sé.. Yes, I know.`,
+  "quoted-space": `BASIC NOUNS AND ADJECTIVES
+"Sí" "Yes"
+"Sí, lo sé." "Yes, I know."`,
+  colon: `BASIC NOUNS AND ADJECTIVES
+Sí : Yes
+Sí, lo sé. : Yes, I know.`,
+  "space-pair": `BASIC NOUNS AND ADJECTIVES
+Sí Yes
+Sí, lo sé. Yes, I know.`,
+  "three-line": `BASIC NOUNS AND ADJECTIVES
+Sí
 Yes
-Evet, biliyorum.`,
+Sí, lo sé.`,
 };
 
-const EASY_PLACEHOLDER = `BASIC TURKISH NOUNS AND ADJECTIVES
-Evet Yes
-Evet, biliyorum. Yes, I know.`;
+const EASY_PLACEHOLDER = `BASIC NOUNS AND ADJECTIVES
+Sí Yes
+Sí, lo sé. Yes, I know.`;
 
 const REGEX_PLACEHOLDER = String.raw`(?<word>\w+)\s+(?<meaning>\w+)\n(?<example>[^\n]+)`;
 
