@@ -157,3 +157,30 @@ The visual language is a "card-catalog drawer": warm paper tones, a serif
 3D flip on the flashcard itself as the one deliberate signature flourish.
 Colors and fonts are defined as tokens in `tailwind.config.js` — change
 them there to retheme the whole app.
+
+
+## Sample text input:
+
+```text
+ability
+ক্ষমতা
+He has the ability to win. তার জেতার ক্ষমতা আছে।
+about
+সম্পর্কে
+I know about this. আমি এই সম্পর্কে জানি।
+abroad
+বিদেশ
+She wants to study abroad. সে বিদেশে পড়াশোনা করতে চায়।
+absolute
+পরম / সম্পূর্ণ
+He has absolute trust in you. আপনার ওপর তার সম্পূর্ণ বিশ্বাস আছে।
+absolutely
+একেবারেই / সম্পূর্ণভাবে
+You are absolutely right. আপনি সম্পূর্ণ সঠিক।
+abuse
+অপব্যবহার / গালিগালাজ
+Do not abuse power. ক্ষমতার অপব্যবহার করবেন না।
+academic
+শিক্ষাগত
+This is an academic issue. এটি একটি শিক্ষাগত সমস্যা।
+```
