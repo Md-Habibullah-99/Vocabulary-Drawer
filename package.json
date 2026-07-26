@@ -1,17 +1,21 @@
 {
   "name": "vocabulary-drawer",
+  "homepage": "https://md-habibullah-99.github.io/vocab_draw/",
   "private": true,
   "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d dist"
   },
   "dependencies": {
     "@capacitor/android": "^8.4.1",
     "@capacitor/cli": "^8.4.1",
     "@capacitor/core": "^8.4.1",
+    "gh-pages": "^6.3.0",
     "lucide-react": "^0.383.0",
     "pdfjs-dist": "^6.0.227",
     "react": "^18.2.0",
