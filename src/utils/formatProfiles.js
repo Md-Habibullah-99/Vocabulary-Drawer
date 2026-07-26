@@ -79,7 +79,7 @@ function nextId() {
   return `card-${String(counter).padStart(4, "0")}`;
 }
 
-/** Splits "Evet, biliyorum. Yes, I know." at the first sentence end followed by a capital letter. Generic fallback used by presets with no explicit delimiter (numbered, space-pair, three-line). */
+/** Splits "Sí, lo sé. Yes, I know." at the first sentence end followed by a capital letter. Generic fallback used by presets with no explicit delimiter (numbered, space-pair, three-line). */
 function splitExampleLine(line) {
   const trimmed = line.trim();
   const match = /([.!?])\s+(?=[A-ZÇĞİÖŞÜ])/.exec(trimmed);
@@ -91,13 +91,13 @@ function splitExampleLine(line) {
   };
 }
 
-/** Splits an example line on an explicit colon delimiter, e.g. "Evet, biliyorum. : Yes, I know." */
+/** Splits an example line on an explicit colon delimiter, e.g. "Sí, lo sé. : Yes, I know." */
 function splitExampleLineByColon(line) {
   const m = /^(.+?)\s*:\s*(.+)$/.exec(line.trim());
   return m ? { example: m[1].trim(), exampleMeaning: m[2].trim() } : { example: line.trim(), exampleMeaning: "" };
 }
 
-/** Splits a quoted example line, e.g. '"Evet, biliyorum." "Yes, I know."' */
+/** Splits a quoted example line, e.g. '"Sí, lo sé." "Yes, I know."' */
 function splitExampleLineByQuotes(line) {
   const m = /^"([^"]+)"\s+"([^"]+)"$/.exec(line.trim());
   return m ? { example: m[1].trim(), exampleMeaning: m[2].trim() } : { example: line.trim(), exampleMeaning: "" };

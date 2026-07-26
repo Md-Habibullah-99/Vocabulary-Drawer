@@ -10,7 +10,7 @@
  * be flagged as a duplicate. Only an exact word+meaning repeat counts.
  *
  * Comparison is case-insensitive and trims surrounding whitespace, so
- * "Evet / Yes" and "evet / yes " are correctly treated as the same card.
+ * "Sí / Yes" and "sí / yes " are correctly treated as the same card.
  */
 
 /** Normalizes a string for duplicate comparison: trim + lowercase. */
