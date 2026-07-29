@@ -10,8 +10,8 @@ A category header is any non-empty line that does NOT start with a number
 followed by a period (e.g. "21."). Everything else comes in two-line pairs:
 
     BASIC NOUNS AND ADJECTIVES      <- category header
-    21. Sí Yes                            <- "<num>. <word> <meaning>"
-    Sí, lo sé. Yes, I know.            <- "<example>. <example meaning>."
+    21. Evet Yes                          <- "<num>. <word> <meaning>"
+    Evet, biliyorum. Yes, I know.         <- "<example>. <example meaning>."
 
 Blank lines are ignored. A new category header simply replaces the
 "current category" for every entry that follows it, until the next header.
@@ -22,9 +22,9 @@ A flat JSON array. Each item:
 {
   "id": "card-0001",
   "category": "BASIC NOUNS AND ADJECTIVES",
-  "word": "sí",
+    "word": "evet",
   "meaning": "Yes",
-  "example": "Sí, lo sé.",
+    "example": "Evet, biliyorum.",
   "exampleMeaning": "Yes, I know.",
   "status": "unmarked"
 }
@@ -46,7 +46,7 @@ from typing import List, Dict, Optional
 
 
 # A line counts as a "header" line if it is NOT a numbered entry line.
-# Numbered entry lines look like: "21. Sí Yes" or "104. Palabra Word"
+# Numbered entry lines look like: "21. Evet Yes" or "104. Kelime Word"
 NUMBERED_LINE_RE = re.compile(r"^\s*\d+\.\s+(.*)$")
 
 # Splits a numbered line's remainder into (word, meaning).
@@ -57,7 +57,7 @@ NUMBERED_LINE_RE = re.compile(r"^\s*\d+\.\s+(.*)$")
 # terms, see `split_word_meaning` below for the tunable strategy.
 def split_word_meaning(remainder: str) -> (str, str):
     """
-    Splits "Sí Yes" -> ("Sí", "Yes").
+    Splits "Evet Yes" -> ("Evet", "Yes").
     Splits "No No" -> ("No", "No").
 
     Strategy: first word = target-language term, rest = meaning.
@@ -77,8 +77,8 @@ def split_word_meaning(remainder: str) -> (str, str):
 
 def split_example_line(line: str) -> (str, str):
     """
-    Splits "Sí, lo sé. Yes, I know." into:
-      ("Sí, lo sé.", "Yes, I know.")
+        Splits "Evet, biliyorum. Yes, I know." into:
+            ("Evet, biliyorum.", "Yes, I know.")
 
     Strategy: the example sentence in the target language ends at the
     FIRST sentence-ending punctuation (. ! ?) that is followed by a

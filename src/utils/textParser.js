@@ -14,18 +14,18 @@
  * {
  *   id: 'card-0001',
  *   category: 'BASIC NOUNS AND ADJECTIVES',
- *   word: 'Sí',
+ *   word: 'Evet',
  *   meaning: 'Yes',
- *   example: 'Sí, lo sé.',
+ *   example: 'Evet, biliyorum.',
  *   exampleMeaning: 'Yes, I know.',
  *   status: 'unmarked',
  * }
  */
 
-// Matches "21. Sí Yes" -> captures "Sí Yes" as group 1.
+// Matches "21. Evet Yes" -> captures "Evet Yes" as group 1.
 const NUMBERED_LINE_RE = /^\s*\d+\.\s+(.*)$/;
 
-// Splits "Sí, lo sé. Yes, I know." into the target-language
+// Splits "Evet, biliyorum. Yes, I know." into the target-language
 // example and its translation. We look for the first sentence-ending
 // punctuation mark (. ! ?) that is followed by whitespace and then a
 // capital letter — that boundary is far more reliable than splitting
@@ -34,7 +34,7 @@ const NUMBERED_LINE_RE = /^\s*\d+\.\s+(.*)$/;
 const EXAMPLE_SPLIT_RE = /([.!?])\s+(?=[A-ZÇĞİÖŞÜ])/;
 
 /**
- * Splits "Sí Yes" -> ["Sí", "Yes"].
+ * Splits "Evet Yes" -> ["Evet", "Yes"].
  * Assumption: the target-language word is a single token (the first
  * whitespace-separated chunk); everything after it is the English
  * meaning. This matches the brief's example format.

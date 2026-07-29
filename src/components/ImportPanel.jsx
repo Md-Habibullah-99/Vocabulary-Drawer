@@ -35,26 +35,26 @@ import FormatBuilder from "./FormatBuilder";
 
 const PRESET_PLACEHOLDERS = {
   numbered: `BASIC NOUNS AND ADJECTIVES
-21. Sí Yes
-Sí, lo sé.. Yes, I know.`,
+21. Evet Yes
+Evet, biliyorum. Yes, I know.`,
   "quoted-space": `BASIC NOUNS AND ADJECTIVES
-"Sí" "Yes"
-"Sí, lo sé." "Yes, I know."`,
+"Evet" "Yes"
+"Evet, biliyorum." "Yes, I know."`,
   colon: `BASIC NOUNS AND ADJECTIVES
-Sí : Yes
-Sí, lo sé. : Yes, I know.`,
+Evet : Yes
+Evet, biliyorum. : Yes, I know.`,
   "space-pair": `BASIC NOUNS AND ADJECTIVES
-Sí Yes
-Sí, lo sé. Yes, I know.`,
+Evet Yes
+Evet, biliyorum. Yes, I know.`,
   "three-line": `BASIC NOUNS AND ADJECTIVES
-Sí
+Evet
 Yes
-Sí, lo sé.`,
+Evet, biliyorum.`,
 };
 
 const EASY_PLACEHOLDER = `BASIC NOUNS AND ADJECTIVES
-Sí Yes
-Sí, lo sé. Yes, I know.`;
+Evet Yes
+Evet, biliyorum. Yes, I know.`;
 
 const REGEX_PLACEHOLDER = String.raw`(?<word>\w+)\s+(?<meaning>\w+)\n(?<example>[^\n]+)`;
 
