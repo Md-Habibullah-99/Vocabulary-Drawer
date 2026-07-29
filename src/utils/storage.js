@@ -26,6 +26,7 @@ export const DEFAULT_SETTINGS = {
   resetMeaningOnNavigation: true,
   audioEnabled: false, // placeholder flag for future text-to-speech
   shuffleMode: false,
+  reverseFlashcardMode: false, // when true, Flashcard shows meaning on front, word+example on back
 };
 
 function safeParse(rawValue, fallback) {

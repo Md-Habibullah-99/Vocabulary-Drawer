@@ -36,6 +36,7 @@ export default function HomeView({
   deckLength,
   onPrevious,
   onNext,
+  reverseMode,
 }) {
   // Feature: swipe left/right to navigate the deck on touch devices.
   // Swipe left (finger moves right-to-left) -> next word, mirroring
@@ -81,6 +82,7 @@ export default function HomeView({
             isRevealed={isRevealed}
             onToggleReveal={onToggleReveal}
             onToggleTag={onToggleTag}
+            reverseMode={reverseMode}
           />
           <DeckControls
             currentIndex={currentIndex}

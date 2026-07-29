@@ -21,6 +21,9 @@
  *  - isRevealed: boolean — whether the meaning side is currently showing
  *  - onToggleReveal: () => void — called when the card is clicked
  *  - onToggleTag: (tagId) => void — called when a tag button is pressed
+ *  - reverseMode: boolean — when true, flips which side is the "front":
+ *      Standard (false): Front = word              Back = meaning + example + exampleMeaning
+ *      Reversed (true):  Front = meaning            Back = word + example + exampleMeaning
  */
 
 import React from "react";
@@ -41,7 +44,14 @@ const BUILT_IN_STYLES = {
   done: { Icon: CircleCheck, activeClasses: "bg-ink text-paper border-ink" },
 };
 
-export default function Flashcard({ card, tags, isRevealed, onToggleReveal, onToggleTag }) {
+export default function Flashcard({
+  card,
+  tags,
+  isRevealed,
+  onToggleReveal,
+  onToggleTag,
+  reverseMode = false,
+}) {
   if (!card) {
     return (
       <div className="flex flex-col items-center justify-center h-72 border-2 border-dashed border-rule rounded-sm text-ink/50 font-body">
@@ -68,36 +78,73 @@ export default function Flashcard({ card, tags, isRevealed, onToggleReveal, onTo
             isRevealed ? "is-flipped" : ""
           }`}
         >
-          {/* FRONT FACE — the foreign word, hidden meaning */}
-          <div className="flip-face absolute inset-0 bg-paper border border-rule rounded-sm shadow-[0_2px_0_0_rgba(43,38,34,0.08)] flex flex-col items-center justify-center px-8">
-            <CornerNotch />
-            <RuleLines />
-            <span className="font-display font-semibold text-4xl text-ink text-center relative z-10">
-              {card.word}
-            </span>
-            <span className="font-mono text-[11px] uppercase tracking-widest text-ink/40 mt-4 relative z-10">
-              Tap to reveal
-            </span>
-          </div>
+          {reverseMode ? (
+            <>
+              {/* FRONT FACE (reversed) — the meaning, word hidden */}
+              <div className="flip-face absolute inset-0 bg-paper border border-rule rounded-sm shadow-[0_2px_0_0_rgba(43,38,34,0.08)] flex flex-col items-center justify-center px-8 text-center">
+                <CornerNotch />
+                <RuleLines />
+                <span className="font-display font-semibold text-2xl text-ink text-center relative z-10">
+                  {card.meaning}
+                </span>
+                <span className="font-mono text-[11px] uppercase tracking-widest text-ink/40 mt-4 relative z-10">
+                  Tap to reveal
+                </span>
+              </div>
 
-          {/* BACK FACE — meaning + example, shown after the flip */}
-          <div className="flip-face flip-face-back absolute inset-0 bg-paper border border-rule rounded-sm shadow-[0_2px_0_0_rgba(43,38,34,0.08)] flex flex-col items-center justify-center px-8 text-center">
-            <CornerNotch />
-            <RuleLines />
-            <span className="font-display font-semibold text-2xl text-accent relative z-10">
-              {card.meaning}
-            </span>
-            {card.example && (
-              <p className="font-body text-sm text-ink/80 mt-5 italic relative z-10 max-w-xs">
-                "{card.example}"
-              </p>
-            )}
-            {card.exampleMeaning && (
-              <p className="font-body text-sm text-ink/50 mt-1 relative z-10 max-w-xs">
-                {card.exampleMeaning}
-              </p>
-            )}
-          </div>
+              {/* BACK FACE (reversed) — the word + example + example meaning */}
+              <div className="flip-face flip-face-back absolute inset-0 bg-paper border border-rule rounded-sm shadow-[0_2px_0_0_rgba(43,38,34,0.08)] flex flex-col items-center justify-center px-8 text-center">
+                <CornerNotch />
+                <RuleLines />
+                <span className="font-display font-semibold text-3xl text-accent relative z-10">
+                  {card.word}
+                </span>
+                {card.example && (
+                  <p className="font-body text-sm text-ink/80 mt-5 italic relative z-10 max-w-xs">
+                    "{card.example}"
+                  </p>
+                )}
+                {card.exampleMeaning && (
+                  <p className="font-body text-sm text-ink/50 mt-1 relative z-10 max-w-xs">
+                    {card.exampleMeaning}
+                  </p>
+                )}
+              </div>
+            </>
+          ) : (
+            <>
+              {/* FRONT FACE — the foreign word, hidden meaning */}
+              <div className="flip-face absolute inset-0 bg-paper border border-rule rounded-sm shadow-[0_2px_0_0_rgba(43,38,34,0.08)] flex flex-col items-center justify-center px-8">
+                <CornerNotch />
+                <RuleLines />
+                <span className="font-display font-semibold text-4xl text-ink text-center relative z-10">
+                  {card.word}
+                </span>
+                <span className="font-mono text-[11px] uppercase tracking-widest text-ink/40 mt-4 relative z-10">
+                  Tap to reveal
+                </span>
+              </div>
+
+              {/* BACK FACE — meaning + example, shown after the flip */}
+              <div className="flip-face flip-face-back absolute inset-0 bg-paper border border-rule rounded-sm shadow-[0_2px_0_0_rgba(43,38,34,0.08)] flex flex-col items-center justify-center px-8 text-center">
+                <CornerNotch />
+                <RuleLines />
+                <span className="font-display font-semibold text-2xl text-accent relative z-10">
+                  {card.meaning}
+                </span>
+                {card.example && (
+                  <p className="font-body text-sm text-ink/80 mt-5 italic relative z-10 max-w-xs">
+                    "{card.example}"
+                  </p>
+                )}
+                {card.exampleMeaning && (
+                  <p className="font-body text-sm text-ink/50 mt-1 relative z-10 max-w-xs">
+                    {card.exampleMeaning}
+                  </p>
+                )}
+              </div>
+            </>
+          )}
         </button>
       </div>
 
