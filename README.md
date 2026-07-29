@@ -161,26 +161,54 @@ them there to retheme the whole app.
 
 ## Sample text input:
 
+On the Add Words page, select "Preset" formatting and paste the text below into the input field.
+
 ```text
-ability
-ক্ষমতা
-He has the ability to win. তার জেতার ক্ষমতা আছে।
-about
-সম্পর্কে
-I know about this. আমি এই সম্পর্কে জানি।
-abroad
-বিদেশ
-She wants to study abroad. সে বিদেশে পড়াশোনা করতে চায়।
-absolute
-পরম / সম্পূর্ণ
-He has absolute trust in you. আপনার ওপর তার সম্পূর্ণ বিশ্বাস আছে।
-absolutely
-একেবারেই / সম্পূর্ণভাবে
-You are absolutely right. আপনি সম্পূর্ণ সঠিক।
-abuse
-অপব্যবহার / গালিগালাজ
-Do not abuse power. ক্ষমতার অপব্যবহার করবেন না।
-academic
-শিক্ষাগত
-This is an academic issue. এটি একটি শিক্ষাগত সমস্যা।
+
+FIRST CATEGORY 
+
+1. Ben I
+Ben bir öğrenciyim. I am a student.
+2. Sen You (Singular)
+Sen nasılsın? How are you?
+3. O He / She / It
+O mutlu. He / She is happy.
+4. Biz We
+Biz evdeyiz. We are at home.
+5. Siz You (formal or plural)
+Siz ne yapıyorsunuz? What are you doing?
+6. Onlar They
+Onlar okulda. They are at school.
+7. Bir A / One
+Bir elma al. Take one apple.
+8. Bu This
+Bu benim kitabım. This is my book.
+9. Şu That (one)
+Şu senin mi? Is that yours?
+10. O That
+O araba çok eski. That car is very old.
+11. Ne What
+Bu ne? What is this?
+12. Kim Who
+Kim geldi? Who came?
+
+SECOND CATEGORY
+
+13. Nasıl How
+Nasıl gidiyor? How's it going?
+14. Niçin / Neden Why
+Neden geldin? Why did you come?
+15. Hangi Which
+Hangi renk? Which color?
+16. İçin For
+Senin için. For you.
+17. Ama But
+Gitmek istiyorum ama zamanım yok. I want to go, but I don’t have time.
+18. Ve And
+Elma ve portakal almak istiyorum. I want to buy apples and oranges.
+19. Değil Not
+Bu doğru değil. This is not correct.
+20. Var There is / To have
+Evde ekmek var. There is bread at home.
+
 ```
