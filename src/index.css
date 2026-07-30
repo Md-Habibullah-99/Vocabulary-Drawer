@@ -61,10 +61,41 @@ body {
   transform: rotateY(180deg);
 }
 
+/* Firefox-only fix: Firefox has a longstanding, well-documented bug
+   where backface-visibility: hidden doesn't reliably hide the face
+   that's rotated away, letting it bleed through mirrored. Chromium
+   doesn't have this bug, so we scope the fix to Firefox alone using
+   `-moz-appearance` as a feature-detection flag (only Firefox matches
+   it) — this rule literally does not exist for Chromium, so Chromium's
+   rendering is guaranteed byte-for-byte unaffected.
+   Inside Firefox, we stop depending on backface-visibility entirely and
+   instead explicitly toggle `visibility` based on which face is
+   currently active (driven by the `.flip-face-active` class in
+   Flashcard.jsx). The swap is timed to the midpoint of the card's 0.45s
+   flip (0.225s) in both directions, so it happens exactly when the card
+   is edge-on — matching what a correctly working backface-visibility
+   would already be doing — rather than showing both faces for the
+   whole transition. */
+@supports (-moz-appearance: none) {
+  .flip-face {
+    visibility: hidden;
+    transition: visibility 0s linear 0s;
+  }
+
+  .flip-face.flip-face-active {
+    visibility: visible;
+    transition: visibility 0s linear 0.002s;
+  }
+}
+
 /* Respect reduced-motion preferences: replace the 3D flip with an
    instant state change, no spin. */
 @media (prefers-reduced-motion: reduce) {
   .flip-card {
+    transition: none;
+  }
+
+  .flip-face {
     transition: none;
   }
 }
